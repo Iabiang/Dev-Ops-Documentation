@@ -1,0 +1,144 @@
+## 🔐Install Let’s Encrypt SSL with Nginx on Ubuntu 20.04 (SECONDARY METHOD)
+
+This is a **step-by-step guide** to help you install a free Let's Encrypt SSL certificate on your Ubuntu 20.04 server using **Nginx**. It also includes some helpful configuration tips and automation suggestions.
+
+---
+
+### ✅ Prerequisites
+
+* Ubuntu 20.04 or 20.10
+* 1 GB RAM or more
+* At least 1 GB disk space
+* vCPU or more
+* Internet access
+* Root or `sudo` access
+
+---
+
+## 🔧 Step 1 — Install Let’s Encrypt
+
+Update package lists:
+
+```bash
+sudo apt update
+```
+
+If using **Ubuntu 20.10**, add the repository:
+
+```bash
+sudo apt install software-properties-common
+sudo add-apt-repository ppa:certbot/certbot
+sudo apt update
+```
+
+Then install Certbot:
+
+```bash
+sudo apt install letsencrypt
+```
+
+---
+
+## 🌐 Step 2 — Configure Nginx for Let’s Encrypt
+
+We'll set up a basic Nginx server block to respond to Let’s Encrypt ACME challenge requests.
+
+Edit or create the default Nginx server block (e.g., `/etc/nginx/sites-available/default`) and add:
+
+```nginx
+server {
+    listen 80 default_server;
+    server_name _;
+
+    location ~ /\.well-known/acme-challenge/ {
+        allow all;
+        root /var/www/letsencrypt;
+        try_files $uri =404;
+        break;
+    }
+}
+```
+
+Create the directory to store challenges:
+
+```bash
+sudo mkdir -p /var/www/letsencrypt
+```
+
+Test and reload Nginx:
+
+```bash
+sudo nginx -t
+sudo service nginx reload
+```
+
+---
+
+## 📄 Step 3 — Request the SSL Certificate
+
+Use Certbot in `webroot` mode:
+
+```bash
+sudo letsencrypt certonly -a webroot \
+--webroot-path=/var/www/letsencrypt \
+-m you@example.com \
+--agree-tos \
+-d yourdomain.com
+```
+
+### Key flags explained:
+
+* `--webroot-path`: Directory to serve ACME challenge files
+* `-m`: Email for recovery and expiry alerts
+* `--agree-tos`: Agree to the Terms of Service
+* `-d`: Domain name to secure
+
+---
+
+## 🔒 Step 4 — Configure Nginx HTTPS Server Block
+
+Edit your Nginx config again (e.g., `/etc/nginx/sites-available/yourdomain.com`) to add an HTTPS server block:
+
+```nginx
+server {
+    listen 443 ssl;
+    server_name yourdomain.com;
+
+    ssl_certificate     /etc/letsencrypt/live/yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/yourdomain.com/privkey.pem;
+
+    root /var/www/html;
+    index index.php index.html index.htm;
+
+    location ~ /\.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        allow all;
+    }
+}
+```
+
+Test and reload:
+
+```bash
+sudo nginx -t
+sudo service nginx reload
+```
+
+To verify, try this:
+
+```
+sudo mkdir -p /var/www/letsencrypt/.well-known/acme-challenge
+echo "test-ok" | sudo tee /var/www/letsencrypt/.well-known/test.txt
+```
+
+Then verify in browser or terminal:
+
+```
+curl http://simqc-s.sonicbolt.com/.well-known/test.txt
+```
+
+---
+
+## 🔁 Step 5 — Enable Auto-Renewal
+
+from previous guide
