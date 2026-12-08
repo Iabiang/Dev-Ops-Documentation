@@ -134,7 +134,7 @@ echo "test-ok" | sudo tee /var/www/letsencrypt/.well-known/test.txt
 Then verify in browser or terminal:
 
 ```
-curl http://simqc-s.sonicbolt.com/.well-known/test.txt
+curl http://localhost/.well-known/test.txt
 ```
 
 ---

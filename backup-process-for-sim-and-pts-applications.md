@@ -1,11 +1,11 @@
-# Backup Process for Sim and PTS Applications
-The backup process for both the Sim Application and the PTS Application has been successfully executed on server `10.10.0.130`.
+# Backup Process for app and PTS Applications
+The backup process for Applications has been successfully executed on server `127.0.0.1`.
 
 ### Server Connection Information
 ```
-Ip-Address = 10.10.0.130
-Username   = sonicbolt
-Password   = admin*123
+Ip-Address = 127.0.0.1
+Username   = usename
+Password   = password
 ```
 # Backup Process
 
@@ -46,19 +46,17 @@ crontab -e
 ```
 The following lines are scheduled for the backup job to run every week:
 ```less
-0 0 * * 0 /home/sonicbolt/sim-main/backup_script.sh
-0 0 * * 0 /home/sonicbolt/pts-main/backup_script.sh
+0 0 * * 0 /home/sonicbolt/app-main/backup_script.sh
 ```
-Two cron jobs are configured to run at midnight (00:00) every Sunday. They execute the `backup_script.sh` for two different GitHub repositories <font color="yellow"> "sim-main"</font> and <font color="yellow">"pts-main"</font>.
+Two cron jobs are configured to run at midnight (00:00) every Sunday. They execute the `backup_script.sh` for two different GitHub repositories <font color="yellow"> "app-main"</font> and <font color="yellow">"pts-main"</font>.
 
 ### Second Set of Cron Jobs (Daily Backups):
 
 Two more cron jobs are set to run daily at midnight (00:00) without specific day restrictions.
 ```less
-0 0 * * * /home/sonicbolt/sim-main/backup_latest_script.sh
-0 0 * * * /home/sonicbolt/pts-main/backup_latest_script.sh
+0 0 * * * /home/sonicbolt/app-main/backup_latest_script.sh
 ```
-They execute a different script, `"backup_latest_script.sh"`, for two different repositories <font color="yellow"> "sim-main"</font> and <font color="yellow">"pts-main"</font>.
+They execute a different script, `"backup_latest_script.sh"`, for two different repositories <font color="yellow"> "app-main"</font> and <font color="yellow">"pts-main"</font>.
 The script and cron jobs work together to automate the creation of regular backups for specific GitHub repositories on the server. 
 
 

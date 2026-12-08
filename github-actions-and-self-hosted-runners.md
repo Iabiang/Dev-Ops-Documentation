@@ -65,7 +65,7 @@ Navigate to the following :
 
 ![Alt text](images/image.png)
 
-As evident, the status of `"sim-test"` is currently `"Offline"`. To activate the runner, you will need to execute the `./run.sh` command on the server where the self-hosted runner is installed. 
+As evident, the status of `"app-test"` is currently `"Offline"`. To activate the runner, you will need to execute the `./run.sh` command on the server where the self-hosted runner is installed. 
 
 Therefore, each time a new `pull request` (PR) is created, you'll have to initiate the command manually to start the action runners.
 
@@ -124,12 +124,12 @@ Here, we add the label "dev" as this label will be used for the development serv
 
 ![add_label](images/add.png)
 
-As we can see the Runners `SIM-dev` have a label called `dev`.
+As we can see the Runners `app-dev` have a label called `dev`.
 
 ![label](images/label.png)
 
 ## Where is a label used?
-For the `SIM-dev` navigate to:
+For the `app-dev` navigate to:
 
 ```
 .github/workflows/pull_request.dev.yml

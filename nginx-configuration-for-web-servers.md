@@ -105,12 +105,12 @@ apt-get install python3-certbot-nginx
 ### 3. Set Up NGINX
 Create a file in the `/etc/nginx/conf.d` directory named domain‑name.conf.
 
-*NOTE: The SSL name used here is `simdemo.sonicbolt.com.conf`. Change accordingly as needed*
+*NOTE: The SSL name used here is `localhost.conf`. Change accordingly as needed*
 
 ```
-sudo nano simdemo.sonicbolt.com.conf
+sudo nano localhost.conf
 ```
-Add the following lines in the `simdemo.sonicbolt.com.conf` file 
+Add the following lines in the `localhost.conf` file 
 
 Specify your domain name (and variants, if any) with the server_name directive:
 
@@ -119,7 +119,7 @@ server {
     listen 80 default_server;
     listen [::]:80 default_server;
     root /var/www/html;
-    server_name simdemo.sonicbolt.com.conf;
+    server_name localhost.conf;
 }
 ```
 *NOTE: Certbot can automatically configure NGINX for SSL/TLS. It looks for and modifies the server block in your NGINX configuration that contains a server_name directive with the domain name you’re requesting a certificate for.*
@@ -148,8 +148,7 @@ The NGINX plug‑in for certbot takes care of reconfiguring NGINX and reloading 
 
 1. Run the following command to generate certificates with the NGINX plug‑in:
     ```
-    sudo certbot --nginx -d simdemo.sonicbolt.com
-    ```
+    sudo certbot --nginx -d localhost.c  ```
 2. Respond to prompts from certbot to configure your HTTPS settings accordingly. 
 
     When certificate generation completes, NGINX reloads with the new settings. certbot generates a message indicating that certificate generation was successful and specifying the location of the certificate on your server.
@@ -157,28 +156,28 @@ The NGINX plug‑in for certbot takes care of reconfiguring NGINX and reloading 
     The following messaged will be displayed.
 
     ```less
-    Congratulations! You have successfully enabled https://simdemo.sonicbolt.com and https://simdemo.sonicbolt.com
+    Congratulations! You have successfully enabled https://localhosm and https://local.com
 
     -------------------------------------------------------------------------------------
     IMPORTANT NOTES: 
 
     Congratulations! Your certificate and chain have been saved at: 
-    /etc/letsencrypt/live/simdemo.sonicbolt.com/fullchain.pem 
+    /etc/letsencrypt/live/localhost.com/chain.pem 
     Your key file has been saved at: 
-    /etc/letsencrypt/live/simdemo.sonicbolt.com//privkey.pem
+    /etc/letsencrypt/live/localhcom//privkey.pem
     Your cert will expire on 2017-12-12.
     ```
-### 7. SSL Configuration for simdemo.sonicbolt.com.  
-Now if we look at the `simdemo.sonicbolt.com.conf` configuration file certbot will have modified it:
+### 7. SSL Configuration for local.com.  
+Now if we look at the `localhost.conf` configuration file certbot will have modified it:
 ```bash
 server {
 #    root /var/www/html;
-    server_name simdemo.sonicbolt.com;
+    server_name local.com;
 
     listen [::]:443 ssl ipv6only=on; # managed by Certbot
     listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/simdemo.sonicbolt.com/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/simdemo.sonicbolt.com/privkey.pem; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/localhost.com/chain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/localhost.coivkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
     ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
     location / {
@@ -190,14 +189,14 @@ server {
    }
 }
 server {
-    if ($host = simdemo.sonicbolt.com) {
+    if ($host = local.com) {
         return 301 https://$host$request_uri;
     } # managed by Certbot
 
 
     listen 80 default_server;
     listen [::]:80 default_server;
-    server_name simdemo.sonicbolt.com;
+    server_name local.com;
     return 404; # managed by Certbot
 
 
